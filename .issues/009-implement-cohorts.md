@@ -38,3 +38,7 @@ Following the timeslot architecture established in ticket 007, student groups mu
 - [ ] Solver assigns cohort bindings to scheduled course classes.
 - [ ] A cohort is never scheduled for more than one class in the same timeslot.
 - [ ] PlUnit tests verifying cohort schedule feasibility and collision avoidance.
+
+## Note
+
+- If this ticket is picked up after 015 (facetting in timetable grid), facetting by cohort becomes an acceptance criterion of 015: extend the facet dimension selector with cohort support, including cohort data in the schedule result rows.

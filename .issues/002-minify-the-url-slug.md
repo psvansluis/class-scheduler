@@ -18,3 +18,7 @@ The URL slug contains the whole state of the application. The idea of this is th
 
 - [ ] URL slug maintains all state that I want to maintain
 - [ ] URL slug is shorter than before
+
+## Note
+
+- Scope: this ticket covers content state only. View state (e.g. the facet selection from 015) is small enough to keep as-is and is exempt from minification.

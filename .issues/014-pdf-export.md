@@ -17,8 +17,8 @@ created: 2026-10-31
 
 ## Dependencies
 
-- Soft dependency on 008 - rooms. If I want to export room schedules, I need to implement rooms first.
-- The same as the above goes for 009 - cohorts.
+- 015 - facetting in timetable grid: this ticket provides the per-entity grids (one per teacher/room/cohort) that the PDF export uses as its pages.
+- 009 - cohorts: still open; cohort schedules and cohort pages depend on it. (008 - rooms is already implemented.)
 
 ## Acceptance Criteria
 
