@@ -7,8 +7,14 @@ export type CourseConstraint =
 
 export interface CourseProperties {
   skills: Set<PrologSlug<"skill">>;
+  facilities: Set<PrologSlug<"facility">>;
   classCount: number;
   constraints: CourseConstraint[];
+}
+
+export interface RoomProperties {
+  capacity: number;
+  facilities: Set<PrologSlug<"facility">>;
 }
 
 export interface TeacherProperties {
@@ -18,6 +24,8 @@ export interface TeacherProperties {
 
 export type Form = {
   skills: Set<PrologSlug<"skill">>;
+  facilities: Set<PrologSlug<"facility">>;
   teachers: Map<PrologSlug<"teacher">, TeacherProperties>;
+  rooms: Map<PrologSlug<"room">, RoomProperties>;
   courses: Map<PrologSlug<"course">, CourseProperties>;
 };

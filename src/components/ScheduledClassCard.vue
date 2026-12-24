@@ -4,6 +4,7 @@
     :data-day="scheduledClass.day"
     :data-period="scheduledClass.period"
     :data-class-index="scheduledClass.classIndex"
+    :data-room="scheduledClass.room ?? undefined"
     :style="courseStyle"
   >
     <p class="truncate">{{ courseLabel }}</p>
@@ -12,6 +13,13 @@
       :style="teacherStyle"
     >
       {{ teacherLabel }}
+    </span>
+    <span
+      v-if="roomLabel"
+      class="inline-flex items-center rounded-md px-1.5 py-0.5"
+      :style="roomStyle"
+    >
+      {{ roomLabel }}
     </span>
   </div>
 </template>
@@ -34,11 +42,21 @@ const courseLabel = computed(
 const teacherLabel = computed(
   () => slugToLabel(props.scheduledClass.teacher).label,
 );
+const roomLabel = computed(() =>
+  props.scheduledClass.room
+    ? slugToLabel(props.scheduledClass.room).label
+    : null,
+);
 
 const courseStyle = computed(() =>
   slugToStyle(props.scheduledClass.course, "course"),
 );
 const teacherStyle = computed(() =>
   slugToStyle(props.scheduledClass.teacher, "teacher"),
+);
+const roomStyle = computed(() =>
+  props.scheduledClass.room
+    ? slugToStyle(props.scheduledClass.room, "room")
+    : undefined,
 );
 </script>

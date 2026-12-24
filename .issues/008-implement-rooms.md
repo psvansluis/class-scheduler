@@ -1,7 +1,7 @@
 ---
 id: 008
 title: Implement rooms
-status: open # open | in-progress | closed
+status: closed # open | in-progress | closed
 priority: medium # low | medium | high
 assignee:
 labels: [domain, solver, clpfd]

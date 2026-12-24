@@ -10,6 +10,8 @@ export interface ThemeDefinition {
     skill: SlugColourConfig;
     course: SlugColourConfig;
     teacher: SlugColourConfig;
+    facility: SlugColourConfig;
+    room: SlugColourConfig;
   };
 }
 
@@ -43,6 +45,22 @@ export const themes = [
         lightnessMin: 85,
         lightnessMax: 95,
       },
+      facility: {
+        hueMin: 200,
+        hueMax: 230,
+        satMin: 70,
+        satMax: 85,
+        lightnessMin: 70,
+        lightnessMax: 80,
+      },
+      room: {
+        hueMin: 70,
+        hueMax: 100,
+        satMin: 55,
+        satMax: 70,
+        lightnessMin: 75,
+        lightnessMax: 85,
+      },
     },
   },
   {
@@ -71,6 +89,24 @@ export const themes = [
       teacher: {
         hueMin: 15,
         hueMax: 30,
+        satMin: 20,
+        satMax: 35,
+        lightnessMin: 15,
+        lightnessMax: 25,
+        textOnDark: colord("#c0c0c0"),
+      },
+      facility: {
+        hueMin: 200,
+        hueMax: 230,
+        satMin: 20,
+        satMax: 35,
+        lightnessMin: 15,
+        lightnessMax: 25,
+        textOnDark: colord("#c0c0c0"),
+      },
+      room: {
+        hueMin: 70,
+        hueMax: 100,
         satMin: 20,
         satMax: 35,
         lightnessMin: 15,
@@ -107,6 +143,22 @@ export const themes = [
         satMax: 100,
         lightnessMin: 30,
         lightnessMax: 50,
+      },
+      facility: {
+        hueMin: 210,
+        hueMax: 250,
+        satMin: 70,
+        satMax: 85,
+        lightnessMin: 80,
+        lightnessMax: 90,
+      },
+      room: {
+        hueMin: 90,
+        hueMax: 120,
+        satMin: 70,
+        satMax: 85,
+        lightnessMin: 75,
+        lightnessMax: 85,
       },
     },
   },

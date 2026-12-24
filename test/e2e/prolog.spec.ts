@@ -18,7 +18,7 @@ test.describe("Prolog Integration Engine", () => {
     await courseForm.locator("#course-name-input input").fill("Algebra");
     await courseForm.locator("#course-name-input button").click();
     const courseCard = courseForm.locator(".course-card");
-    await courseCard.getByRole("combobox").click();
+    await courseCard.getByRole("combobox").first().click();
     await page.getByRole("option", { name: "math" }).click();
     const increment = courseCard.getByRole("button", {
       name: "Increase classes per week",
@@ -106,7 +106,7 @@ test.describe("Prolog Integration Engine", () => {
     // Verify card insertion inside scope and add skill inside card
     const courseCard = courseForm.locator(".course-card");
     await expect(courseCard).toContainText("Organic Chemistry 101");
-    await courseCard.getByRole("combobox").click();
+    await courseCard.getByRole("combobox").first().click();
     await page.getByRole("option", { name: "chemistry" }).click();
 
     for await (const text of ["Organic Chemistry 101", "chemistry"]) {
@@ -126,6 +126,83 @@ test.describe("Prolog Integration Engine", () => {
     for await (const text of ["Organic Chemistry 101", "Mr. Jansen"]) {
       await expect(grid).toContainText(text);
     }
+  });
+
+  test("should schedule a class in a room with the required facility", async ({
+    page,
+  }) => {
+    await page.goto("./");
+
+    await expect(page.locator("h1")).toHaveText("Declarative Class Scheduler");
+
+    // --- 1. Add Skill ---
+    const skillForm = page.locator("#skill-form");
+    await skillForm.locator("#skill-name-input input").fill("math");
+    await skillForm.locator("button").click();
+
+    // --- 2. Add Facility ---
+    const facilityForm = page.locator("#facility-form");
+    await facilityForm.locator("#facility-name-input input").fill("projector");
+    await facilityForm.locator("button").click();
+    await expect(
+      facilityForm.locator(".facility-pill", { hasText: "projector" }),
+    ).toBeVisible();
+
+    // --- 3. Add Teacher with math skill ---
+    const teacherForm = page.locator("#teacher-form");
+    await teacherForm.locator("#teacher-name-input input").fill("Ms. Ada");
+    await teacherForm.locator("#teacher-name-input input").press("Enter");
+
+    const teacherCard = teacherForm.locator(".teacher-card");
+    await teacherCard.getByRole("combobox").click();
+    await page.getByRole("option", { name: "math" }).click();
+
+    // --- 4. Add Room with projector facility ---
+    const roomForm = page.locator("#room-form");
+    await roomForm.locator("#room-name-input input").fill("Room 101");
+    await roomForm.locator("#room-name-input input").press("Enter");
+
+    const roomCard = roomForm.locator(".room-card");
+    await expect(roomCard).toContainText("Room 101");
+    // Add projector facility to the room
+    await roomCard.getByRole("combobox").click();
+    await page.getByRole("option", { name: "projector" }).click();
+
+    // --- 5. Add Course requiring math skill and projector facility ---
+    const courseForm = page.locator("#course-form");
+    await courseForm.locator("#course-name-input input").fill("Algebra");
+    await courseForm.locator("#course-name-input button").click();
+
+    const courseCard = courseForm.locator(".course-card");
+    await expect(courseCard).toContainText("Algebra");
+    // Add math skill
+    await courseCard.getByRole("combobox").first().click();
+    await page.getByRole("option", { name: "math" }).click();
+    // Add projector facility requirement
+    await courseCard.getByRole("combobox").nth(1).click();
+    await page.getByRole("option", { name: "projector" }).click();
+
+    // --- 6. Submit and Process Prolog Solution ---
+    await page.getByRole("button", { name: "View Schedule" }).click();
+
+    // Verify route hydration and UI resolution
+    await expect(
+      page.getByRole("heading", { name: "Generated Schedule Grid" }),
+    ).toBeVisible();
+
+    const grid = page.locator("table");
+    await expect(grid).toBeVisible({ timeout: 10000 });
+    await expect(grid).toContainText("Algebra");
+
+    // Assert the class card has a data-room attribute with the room slug
+    const classCard = page
+      .locator(".rounded-md.border[data-class-index]")
+      .first();
+    await expect(classCard).toHaveAttribute("data-room");
+    const roomAttr = await classCard.getAttribute("data-room");
+    expect(roomAttr).toBeTruthy();
+    // The room slug should contain "room" prefix
+    expect(roomAttr).toContain("room");
   });
 
   test("should assert that no conflict-free timetable could be found given incompatible course requirements and teacher skills", async ({
@@ -163,7 +240,7 @@ test.describe("Prolog Integration Engine", () => {
 
     const courseCard = courseForm.locator(".course-card");
     await expect(courseCard).toContainText("Biology 101");
-    await courseCard.getByRole("combobox").click();
+    await courseCard.getByRole("combobox").first().click();
     await page.getByRole("option", { name: "biology" }).click();
     await expect(courseCard).toContainText("biology");
 

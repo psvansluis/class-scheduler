@@ -9,6 +9,7 @@
       :content-id="contentId"
       :summary="[
         `${properties.skills.size} ${properties.skills.size === 1 ? 'skill' : 'skills'}`,
+        `${properties.facilities.size} ${properties.facilities.size === 1 ? 'facility' : 'facilities'}`,
         `${classCount} ${classCount === 1 ? 'class' : 'classes'}/week`,
         `${enabledConstraintCount} ${enabledConstraintCount === 1 ? 'constraint' : 'constraints'}`,
       ]"
@@ -58,33 +59,15 @@
         </div>
       </div>
 
-      <div class="space-y-1.5 pt-1 border-t border-border/40">
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium opacity-80">Constraints</span>
-          <span
-            v-if="classCount < 2"
-            class="text-[10px] text-muted-foreground italic"
-          >
-            Requires 2+ classes
-          </span>
-        </div>
-        <div class="grid grid-cols-1 gap-2 pt-0.5">
-          <div v-for="constraint in constraintFields" :key="constraint.type">
-            <CourseConstraintField
-              :id="constraint.id"
-              :label="constraint.label"
-              :test-id="constraint.testId"
-              :enabled="constraint.enabled"
-              :model-value="constraint.value"
-              :min="constraint.min"
-              :max="constraint.max"
-              :disabled="classCount < 2"
-              @update:enabled="constraint.toggle"
-              @update:model-value="constraint.update"
-            />
-          </div>
-        </div>
-      </div>
+      <FacilitySelector
+        id="course-facility-selector"
+        label="Room facilities"
+        :available-facilities="availableFacilities"
+        :model-value="properties.facilities"
+        @update:model-value="onUpdateFacilities"
+      />
+
+      <CourseConstraints :class-count="classCount" :fields="constraintFields" />
     </CardContent>
   </Card>
 </template>
@@ -102,13 +85,15 @@ import { PhX } from "@phosphor-icons/vue";
 import CollapsibleCardHeader from "./CollapsibleCardHeader.vue";
 
 import SkillSelector from "./SkillSelector.vue";
-import CourseConstraintField from "./CourseConstraintField.vue";
+import FacilitySelector from "./FacilitySelector.vue";
+import CourseConstraints from "./CourseConstraints.vue";
 import NumericStepper from "./NumericStepper.vue";
 
 const props = defineProps<{
   slug: PrologSlug<"course">;
   properties: CourseProperties;
   availableSkills: Set<PrologSlug<"skill">>;
+  availableFacilities: Set<PrologSlug<"facility">>;
 }>();
 
 const emit = defineEmits<{
@@ -168,6 +153,9 @@ const onUpdateSkills = (skills: Set<PrologSlug<"skill">>) =>
     classCount: classCount.value,
     constraints: constraints.value,
   });
+
+const onUpdateFacilities = (facilities: Set<PrologSlug<"facility">>) =>
+  updateProperties({ facilities });
 
 const updateClassCount = (newCount: number | undefined) => {
   if (newCount === undefined) return;

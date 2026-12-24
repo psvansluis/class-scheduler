@@ -24,6 +24,7 @@
           :slug="slug"
           :properties="properties"
           :available-skills="skills"
+          :available-facilities="facilities"
           @remove="$emit('removeCourse', slug)"
           @update-properties="
             (updatedProperties) =>
@@ -47,6 +48,7 @@ type CourseSlug = PrologSlug<"course">;
 
 defineProps<{
   skills: Set<PrologSlug<"skill">>;
+  facilities: Set<PrologSlug<"facility">>;
   courses: Map<CourseSlug, CourseProperties>;
 }>();
 
@@ -68,6 +70,7 @@ const commit = () => {
       slug: labelToSlug(rawName.value as HumanLabel, "course"),
       properties: {
         skills: new Set(),
+        facilities: new Set(),
         classCount: 1,
         constraints: [],
       },

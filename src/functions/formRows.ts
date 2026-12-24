@@ -15,7 +15,10 @@ export type FormRow =
       number,
       number,
       number,
-    ];
+    ]
+  | ["room", PrologSlug<"room">, number]
+  | ["room_facility", PrologSlug<"room">, PrologSlug<"facility">]
+  | ["course_facility", PrologSlug<"course">, PrologSlug<"facility">];
 
 const mapConstraintToRows = (
   course: PrologSlug<"course">,
@@ -88,5 +91,22 @@ export const mapFormToRows = (form: Form): FormRow[] => [
           1,
       ),
     ),
+  ),
+  ...Array.from(form.rooms).flatMap(([room, { capacity }]): FormRow[] => [
+    ["room", room, capacity],
+  ]),
+  ...Array.from(form.rooms).flatMap(([room, { facilities }]) =>
+    Array.from(facilities).map((facility): FormRow => [
+      "room_facility",
+      room,
+      facility,
+    ]),
+  ),
+  ...Array.from(form.courses).flatMap(([course, { facilities }]) =>
+    Array.from(facilities).map((facility): FormRow => [
+      "course_facility",
+      course,
+      facility,
+    ]),
   ),
 ];
