@@ -58,6 +58,7 @@
   --heading: "Satisfy", cursive;
   --border-width: 1px;
   --background: #f5f5ff;
+  --background-image: url("./assets/scribble-light.png");
   --foreground: #1a1a1a;
   --card: #ffffff;
   --card-foreground: #1a1a1a;
@@ -86,6 +87,7 @@
   --heading: "UncialAntiqua", cursive;
   --border-width: 2px;
   --background: #1a1520;
+  --background-image: url("./assets/black-paper.png");
   --foreground: #c0c0c0;
   --card-foreground: #ffffff;
   --card: #150612;
@@ -110,6 +112,7 @@
   --heading: "Silkscreen", monospace;
   --border-width: 3px;
   --background: #ffffff;
+  --background-image: none;
   --foreground: #0302bd;
   --card: #999999;
   --card-foreground: #c9162c;
@@ -136,7 +139,7 @@
 body {
   margin: 0;
   background-color: var(--background);
-  background-image: url("./assets/scribble-light.png");
+  background-image: var(--background-image);
   color: var(--foreground);
 }
 
