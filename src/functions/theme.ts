@@ -162,6 +162,58 @@ export const themes = [
       },
     },
   },
+  {
+    label: "Seventies",
+    value: "seventies",
+    colorScheme: "dark",
+    slugColours: {
+      skill: {
+        hueMin: 155,
+        hueMax: 185,
+        satMin: 45,
+        satMax: 65,
+        lightnessMin: 25,
+        lightnessMax: 38,
+        textOnDark: colord("#fff1d2"),
+      },
+      course: {
+        hueMin: 265,
+        hueMax: 290,
+        satMin: 45,
+        satMax: 65,
+        lightnessMin: 25,
+        lightnessMax: 38,
+        textOnDark: colord("#fff1d2"),
+      },
+      teacher: {
+        hueMin: 345,
+        hueMax: 15,
+        satMin: 50,
+        satMax: 70,
+        lightnessMin: 25,
+        lightnessMax: 38,
+        textOnDark: colord("#fff1d2"),
+      },
+      facility: {
+        hueMin: 190,
+        hueMax: 215,
+        satMin: 45,
+        satMax: 65,
+        lightnessMin: 25,
+        lightnessMax: 38,
+        textOnDark: colord("#fff1d2"),
+      },
+      room: {
+        hueMin: 75,
+        hueMax: 100,
+        satMin: 45,
+        satMax: 65,
+        lightnessMin: 25,
+        lightnessMax: 38,
+        textOnDark: colord("#fff1d2"),
+      },
+    },
+  },
 ] as const satisfies ThemeDefinition[];
 
 export type Theme = (typeof themes)[number]["value"];
