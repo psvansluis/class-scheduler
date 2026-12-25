@@ -14,7 +14,7 @@
               <NavigationMenuLink as-child>
                 <AppLink
                   :name="route.name"
-                  class="bg-background/40 [&.router-link-active]:bg-background/70 [&.router-link-active]:font-semibold"
+                  class="bg-background/40 [&.router-link-active]:bg-background/70 [&.router-link-active]:font-semibold [&.router-link-active:hover]:bg-accent [&.router-link-active:hover]:text-accent-foreground"
                 >
                   {{ route.label }}
                 </AppLink>
