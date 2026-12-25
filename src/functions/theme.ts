@@ -17,8 +17,8 @@ export interface ThemeDefinition {
 
 export const themes = [
   {
-    label: "Corporate",
-    value: "corporate",
+    label: "Chalkboard",
+    value: "chalkboard",
     colorScheme: "light",
     slugColours: {
       skill: {

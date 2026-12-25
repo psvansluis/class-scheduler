@@ -151,28 +151,6 @@ Continuous Integration and Deployment are managed via [GitHub Actions](.github/w
 
 ---
 
-## 🗺 Roadmap
-
-The project is evolving from bipartite teacher-course matching to a full timetabling constraint solver:
-
-- [x] **In-Browser SWI-Prolog Engine**: Client-side execution via WebAssembly.
-- [x] **URL State Codec**: Serverless bookmarkable and shareable configuration.
-- [ ] **CLP(FD) Timeslot Grid (Issue #007 & #010)**:
-  - 5-day $\times$ 8-period discrete timetable grid.
-  - Teacher availability allow-lists.
-  - Hard constraint modeling: no double-booking, back-to-back sessions, minimum day gaps between sessions.
-- [ ] **Room & Resource Allocation (Issue #008)**:
-  - Rooms with capacity and specialized facilities (e.g., science labs, gyms).
-  - Room collision avoidance.
-- [ ] **Student Cohorts (Issue #009)**:
-  - Cohort-based curricula and conflict-free student schedules.
-- [ ] **Aesthetic Themes (Issue #003)**:
-  - Distinct visual personalities: _Corporate SLDS_, _Codex Argenteus Gothic_, _Sacred Scheduler_, and _Seventies Retro_.
-- [ ] **Compact URL Minification (Issue #002)**:
-  - LZ-based string compression for compact state sharing.
-
----
-
 ## 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Theme selection", () => {
-  test("defaults to corporate when dark mode is not preferred", async ({
+  test("defaults to chalkboard when dark mode is not preferred", async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme: "no-preference" });
@@ -9,7 +9,7 @@ test.describe("Theme selection", () => {
 
     await expect(page.locator("html")).toHaveAttribute(
       "data-theme",
-      "corporate",
+      "chalkboard",
     );
   });
 

@@ -54,7 +54,7 @@
 }
 
 :root,
-[data-theme="corporate"] {
+[data-theme="chalkboard"] {
   color-scheme: light;
   --heading: "Satisfy", cursive;
   --border-width: 1px;
